@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set voice_key = "workerDashboardVoice" %}
+{% block content %}
+<section class="dashboard-grid">
+    <article class="info-card">
+        <h1>{{ worker["name"] }}</h1>
+        <p>{{ worker["skills"] }}</p>
+        <div class="meta-pills">
+            <span>{{ worker["area"] }}, {{ worker["state"] }}</span>
+            <span>INR {{ worker["expected_salary"] }}</span>
+        </div>
+        <a class="primary-btn" href="{{ url_for('worker.recommendations', worker_id=worker['id']) }}" data-i18n="viewRecommendedJobs">View Recommended Jobs</a>
+    </article>
+    <article class="info-card">
+        <h2 data-i18n="recentApplications">Recent Applications</h2>
+        {% if applications %}
+            <div class="list-stack">
+                {% for application in applications %}
+                    <div class="list-item">
+                        <strong>{{ application["title"] }}</strong>
+                        <span>{{ application["location"] }}</span>
+                        <span>INR {{ application["payment"] }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p data-i18n="noApplications">No applications yet.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

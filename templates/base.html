@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | Kriyora</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% block head_extra %}{% endblock %}
+</head>
+<body data-voice-key="{{ voice_key or '' }}">
+    <header class="site-header">
+        <nav class="top-nav">
+            <a class="brand" href="{{ url_for('main.landing') }}">
+                <span class="brand-mark">K</span>
+                <span class="brand-copy">
+                    <strong>Kriyora</strong>
+                    <small data-i18n="tagline">Connecting Local Skills with Local Opportunities</small>
+                </span>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('main.landing') }}" data-i18n="navHome">Home</a>
+                <a href="{{ url_for('worker.register') }}" data-i18n="navFindWork">Find Work</a>
+                <a href="{{ url_for('hirer.register') }}" data-i18n="navPostJob">Post Job</a>
+                <a href="{{ url_for('admin.login') }}" data-i18n="navLogin">Login</a>
+            </div>
+            <div class="header-tools">
+                <label class="language-picker">
+                    <span data-i18n="selectLanguage">Language</span>
+                    <select id="global-language-selector">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="te">Telugu</option>
+                        <option value="ta">Tamil</option>
+                        <option value="kn">Kannada</option>
+                        <option value="ml">Malayalam</option>
+                        <option value="bn">Bengali</option>
+                        <option value="mr">Marathi</option>
+                        <option value="gu">Gujarati</option>
+                        <option value="pa">Punjabi</option>
+                        <option value="ur">Urdu</option>
+                        <option value="or">Odia</option>
+                        <option value="as">Assamese</option>
+                    </select>
+                </label>
+                <button type="button" class="secondary-btn voice-button" id="voice-help-button" data-i18n="voiceHelp">Voice Help</button>
+            </div>
+        </nav>
+    </header>
+    <main class="page-shell">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div>
+            <strong>Kriyora</strong>
+            <p data-i18n="footerCopy">Local workers and local hirers, connected in one simple platform.</p>
+        </div>
+        <div class="footer-links">
+            <a href="{{ url_for('worker.register') }}" data-i18n="navFindWork">Find Work</a>
+            <a href="{{ url_for('hirer.register') }}" data-i18n="navPostJob">Post Job</a>
+            <a href="{{ url_for('admin.login') }}" data-i18n="adminPortal">Admin Portal</a>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

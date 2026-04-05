@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set voice_key = "hirerDashboardVoice" %}
+{% block content %}
+<section class="page-header-card">
+    <div>
+        <h1>{{ hirer["name"] }}</h1>
+        <p class="section-copy">{{ hirer["location"] }}</p>
+    </div>
+    <a class="primary-btn" href="{{ url_for('hirer.post_job', hirer_id=hirer['id']) }}" data-i18n="postNewJob">Post New Job</a>
+</section>
+<section class="card-list">
+    {% for job in jobs %}
+        <article class="job-card">
+            <div class="job-topline">
+                <h2>{{ job["title"] }}</h2>
+                <span class="status-pill {{ job['status'] }}">{{ job["status"] }}</span>
+            </div>
+            <p class="translatable-job-text" data-original-text="{{ job['description'] | e }}">{{ job["description"] }}</p>
+            <div class="meta-pills">
+                <span>{{ job["required_skill"] }}</span>
+                <span>{{ job["location"] }}</span>
+                <span>INR {{ job["payment"] }}</span>
+                <span>{{ job["category"] or "General Services" }}</span>
+            </div>
+            <form method="post" action="{{ url_for('hirer.toggle_job', hirer_id=hirer['id'], job_id=job['id']) }}">
+                <button class="secondary-btn" type="submit">
+                    {% if job["status"] == "open" %}
+                        <span data-i18n="closeJob">Close Job</span>
+                    {% else %}
+                        <span data-i18n="reopenJob">Reopen Job</span>
+                    {% endif %}
+                </button>
+            </form>
+        </article>
+    {% else %}
+        <article class="info-card">
+            <p data-i18n="noPostedJobs">No jobs posted yet.</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

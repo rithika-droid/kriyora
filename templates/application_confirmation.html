@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set voice_key = "applicationConfirmationVoice" %}
+{% block content %}
+<section class="form-card centered-card">
+    <h1 data-i18n="applicationSubmitted">Application Submitted</h1>
+    <p class="section-copy">
+        <span data-i18n="applicationSubmittedCopy">Your application for</span> <strong>{{ job["title"] }}</strong>
+        <span data-i18n="hasBeenSent">has been sent.</span>
+    </p>
+    <div class="meta-pills">
+        <span>{{ job["location"] }}</span>
+        <span>INR {{ job["payment"] }}</span>
+    </div>
+    <div class="hero-actions">
+        <a class="primary-btn" href="{{ url_for('worker.navigate', worker_id=worker['id'], job_id=job['id']) }}" data-i18n="openNavigation">Open Navigation</a>
+        <a class="secondary-btn" href="{{ url_for('worker.recommendations', worker_id=worker['id']) }}" data-i18n="moreJobs">More Jobs</a>
+    </div>
+</section>
+{% endblock %}

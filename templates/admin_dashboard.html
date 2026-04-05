@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% set voice_key = "adminDashboardVoice" %}
+{% block content %}
+<section class="page-header-card">
+    <div>
+        <h1 data-i18n="adminDashboard">Admin Dashboard</h1>
+        <p class="section-copy" data-i18n="adminDashboardCopy">Search platform records and monitor recent activity.</p>
+    </div>
+    <a class="secondary-btn" href="{{ url_for('admin.logout') }}" data-i18n="logout">Logout</a>
+</section>
+<section class="filter-card">
+    <form method="get" class="inline-form">
+        <input type="text" name="q" placeholder="Search users or jobs" value="{{ query }}">
+        <input type="text" name="location" placeholder="Filter by location" value="{{ location }}">
+        <button class="primary-btn" type="submit" data-i18n="search">Search</button>
+    </form>
+</section>
+<section class="dashboard-grid admin-grid">
+    <article class="info-card">
+        <h2 data-i18n="workers">Workers</h2>
+        <div class="list-stack compact-list">
+            {% for worker in workers %}
+                <div class="list-item">
+                    <strong>{{ worker["name"] }}</strong>
+                    <span>{{ worker["skills"] }}</span>
+                    <span>{{ worker["area"] }}, {{ worker["state"] }}</span>
+                </div>
+            {% else %}
+                <p data-i18n="noWorkers">No workers found.</p>
+            {% endfor %}
+        </div>
+    </article>
+    <article class="info-card">
+        <h2 data-i18n="hirers">Hirers</h2>
+        <div class="list-stack compact-list">
+            {% for hirer in hirers %}
+                <div class="list-item">
+                    <strong>{{ hirer["name"] }}</strong>
+                    <span>{{ hirer["phone"] }}</span>
+                    <span>{{ hirer["location"] }}</span>
+                </div>
+            {% else %}
+                <p data-i18n="noHirers">No hirers found.</p>
+            {% endfor %}
+        </div>
+    </article>
+    <article class="info-card">
+        <h2 data-i18n="jobs">Jobs</h2>
+        <div class="list-stack compact-list">
+            {% for job in jobs %}
+                <div class="list-item">
+                    <strong>{{ job["title"] }}</strong>
+                    <span>{{ job["hirer_name"] }}</span>
+                    <span>{{ job["location"] }}</span>
+                </div>
+            {% else %}
+                <p data-i18n="noJobsAvailable">No jobs found.</p>
+            {% endfor %}
+        </div>
+    </article>
+    <article class="info-card">
+        <h2 data-i18n="recentActivity">Recent Activity</h2>
+        <div class="list-stack compact-list">
+            {% for log in activity_logs %}
+                <div class="list-item">
+                    <strong>{{ log["actor_type"] }} #{{ log["actor_id"] or "-" }}</strong>
+                    <span>{{ log["action"] }}</span>
+                    <span>{{ log["created_at"] }}</span>
+                </div>
+            {% else %}
+                <p data-i18n="noActivity">No activity recorded.</p>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}

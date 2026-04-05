@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set voice_key = "workerRecommendationsVoice" %}
+{% block content %}
+<section class="page-header-card">
+    <div>
+        <h1 data-i18n="recommendedJobs">Recommended Jobs</h1>
+        <p class="section-copy">
+            <span data-i18n="bestMatchesFor">Best matches for</span> {{ worker["name"] }}.
+            <span data-i18n="predictedCategory">Predicted category</span>: {{ recommendations[0]["worker_category"] if recommendations else "General Services" }}
+        </p>
+    </div>
+    <a class="secondary-btn" href="{{ url_for('worker.dashboard', worker_id=worker['id']) }}" data-i18n="backToDashboard">Back to Dashboard</a>
+</section>
+<section class="card-list">
+    {% for item in recommendations %}
+        <article class="job-card">
+            <div class="job-topline">
+                <h2>{{ item["job"]["title"] }}</h2>
+                <span class="score-pill">{{ item["score"] }}% <span data-i18n="match">match</span></span>
+            </div>
+            <p class="translatable-job-text" data-original-text="{{ item['job']['description'] | e }}">{{ item["job"]["description"] }}</p>
+            <div class="meta-pills">
+                <span>{{ item["job"]["required_skill"] }}</span>
+                <span>{{ item["job"]["location"] }}</span>
+                <span>INR {{ item["job"]["payment"] }}</span>
+                <span>{{ item["job_category"] }}</span>
+            </div>
+            <p class="section-copy" data-i18n="matchBasedOnSkills">Match score is based on skill similarity using TF-IDF and cosine similarity.</p>
+            <form method="post" action="{{ url_for('worker.apply', worker_id=worker['id'], job_id=item['job']['id']) }}">
+                <button class="primary-btn" type="submit" data-i18n="applyNow">Apply Now</button>
+            </form>
+        </article>
+    {% else %}
+        <article class="info-card">
+            <p data-i18n="noJobsAvailable">No open jobs are available right now.</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

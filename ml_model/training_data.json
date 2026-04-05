@@ -1,0 +1,14 @@
+[
+  {"text": "home cleaning sweeping mopping bathroom cleaning housekeeping", "label": "Cleaning"},
+  {"text": "office cleaner sanitation dusting floor washing", "label": "Cleaning"},
+  {"text": "electrician wiring switch board fan light repair", "label": "Electrical"},
+  {"text": "home electrical maintenance fuse repair installation", "label": "Electrical"},
+  {"text": "plumber pipe leakage tap fixing bathroom repair", "label": "Repairs"},
+  {"text": "handyman door window repair general maintenance", "label": "Repairs"},
+  {"text": "cook maid babysitter elderly care domestic helper", "label": "Domestic Help"},
+  {"text": "household work kitchen assistance child care", "label": "Domestic Help"},
+  {"text": "carpenter painting tile mason construction work", "label": "Construction"},
+  {"text": "building repair carpentry wall painting labor", "label": "Construction"},
+  {"text": "gardening farm helper outdoor labor cleaning", "label": "General Services"},
+  {"text": "delivery support packing helper local service work", "label": "General Services"}
+]

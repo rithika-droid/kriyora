@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set voice_key = "navigationVoice" %}
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+{% block content %}
+<section class="page-header-card">
+    <div>
+        <h1 data-i18n="navigationSupport">Navigation Support</h1>
+        <p class="section-copy">{{ job["title"] }} | {{ job["location"] }}</p>
+    </div>
+    <a class="secondary-btn" href="{{ url_for('worker.recommendations', worker_id=worker['id']) }}" data-i18n="backToJobs">Back to Jobs</a>
+</section>
+<section class="map-layout">
+    <div class="info-card">
+        <h2 data-i18n="tripDetails">Trip Details</h2>
+        <p><strong data-i18n="jobLocation">Job Location</strong>: {{ job["location"] }}</p>
+        <p><strong data-i18n="hirer">Hirer</strong>: {{ job["hirer_name"] }} ({{ job["hirer_phone"] }})</p>
+        <p><strong data-i18n="workerLocation">Your Location</strong>: <span id="worker-location-output" data-i18n="detectingLocation">Detecting current location</span></p>
+        <div class="route-stats">
+            <div>
+                <span data-i18n="distance">Distance</span>
+                <strong id="distance-output">-</strong>
+            </div>
+            <div>
+                <span data-i18n="travelTime">Travel Time</span>
+                <strong id="duration-output">-</strong>
+            </div>
+        </div>
+        <button class="primary-btn" id="start-navigation-button" data-i18n="startNavigation">Start Navigation</button>
+        <p id="map-status" class="section-copy" data-i18n="locatingYou">Locating you and loading route...</p>
+    </div>
+    <div id="map" class="map-card" data-job-location="{{ job['location'] }}"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

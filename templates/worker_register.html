@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set voice_key = "workerRegisterVoice" %}
+{% block content %}
+<section class="form-card">
+    <div class="section-heading">
+        <h1 data-i18n="workerRegistration">Worker Registration</h1>
+        <p class="section-copy" data-i18n="workerRegisterHelp">Enter your skills, area, and expected salary to get nearby job matches.</p>
+    </div>
+    <form method="post" class="stack-form">
+        <input type="hidden" name="language" class="language-input">
+        <label>
+            <span data-i18n="fullName">Full Name</span>
+            <input type="text" name="name" required>
+        </label>
+        <label>
+            <span data-i18n="phone">Phone Number</span>
+            <input type="tel" name="phone" required>
+        </label>
+        <label>
+            <span data-i18n="skills">Skills</span>
+            <small class="field-help" data-i18n="skillsHint">Example: cleaning, wiring, plumbing, cooking</small>
+            <textarea name="skills" rows="3" placeholder="Cleaning, wiring, repairs" data-i18n-placeholder="skillsPlaceholder" required></textarea>
+        </label>
+        <div class="grid-2">
+            <label>
+                <span data-i18n="state">State</span>
+                <input type="text" name="state" required>
+            </label>
+            <label>
+                <span data-i18n="area">Area</span>
+                <input type="text" name="area" required>
+            </label>
+        </div>
+        <label>
+            <span data-i18n="expectedSalary">Expected Salary (INR)</span>
+            <small class="field-help" data-i18n="salaryHint">Enter the amount you expect for one job or one day of work.</small>
+            <input type="number" name="expected_salary" min="1" step="0.01" required>
+        </label>
+        <button class="primary-btn" type="submit" data-i18n="createProfile">Create Profile</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set voice_key = "landingVoice" %}
+{% block content %}
+<section class="hero-card">
+    <div>
+        <p class="eyebrow" data-i18n="localJobs">Local jobs. Local workers. Fast matching.</p>
+        <h1 data-i18n="heroTitle">Find trusted local work and workers nearby.</h1>
+        <p class="hero-copy" data-i18n="heroCopy">
+            Kriyora helps workers discover nearby service jobs and helps hirers quickly post verified local work.
+        </p>
+        <div class="hero-actions">
+            <a class="primary-btn" href="{{ url_for('worker.register') }}" data-i18n="iAmWorker">I am a Worker</a>
+            <a class="secondary-btn" href="{{ url_for('hirer.register') }}" data-i18n="iAmHirer">I am a Hirer</a>
+            <a class="text-link" href="{{ url_for('admin.login') }}" data-i18n="adminPortal">Admin Portal</a>
+        </div>
+    </div>
+    <div class="feature-panel">
+        <div class="feature-tile">
+            <strong data-i18n="skillsBasedMatch">Skills-based match</strong>
+            <span data-i18n="skillsBasedMatchCopy">Jobs are ranked using skills, location, and salary fit.</span>
+        </div>
+        <div class="feature-tile">
+            <strong data-i18n="mobileReady">Mobile-ready navigation</strong>
+            <span data-i18n="mobileReadyCopy">Workers can view routes, distance, and travel time on their phone.</span>
+        </div>
+        <div class="feature-tile">
+            <strong data-i18n="multilingualSupport">Multilingual support</strong>
+            <span data-i18n="multilingualSupportCopy">The interface and voice guidance can adapt to major Indian languages.</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

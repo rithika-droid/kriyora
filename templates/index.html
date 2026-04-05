@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% set voice_key = "landingVoice" %}
+{% block content %}
+<section class="landing-shell">
+    <section class="hero-card hero-marketplace">
+        <div class="hero-content">
+            <p class="eyebrow" data-i18n="marketplaceBadge">Trusted service marketplace for local communities</p>
+            <h1 data-i18n="heroTitle">Connecting Local Skills with Local Opportunities</h1>
+            <p class="hero-copy" data-i18n="heroCopy">
+                Find nearby work, post local service needs, and connect workers with hirers through one simple platform.
+            </p>
+            <div class="hero-actions">
+                <a class="primary-btn" href="{{ url_for('worker.register') }}" data-i18n="findWork">Find Work</a>
+                <a class="secondary-btn" href="{{ url_for('hirer.register') }}" data-i18n="postWork">Post Work</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-chip">
+                    <strong data-i18n="workersReady">Workers Ready</strong>
+                    <span data-i18n="workersReadyCopy">Nearby skilled workers for daily jobs</span>
+                </div>
+                <div class="stat-chip">
+                    <strong data-i18n="jobsNearby">Jobs Nearby</strong>
+                    <span data-i18n="jobsNearbyCopy">Quick local matching with simple filters</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-panel">
+            <div class="showcase-card">
+                <span class="showcase-icon">CL</span>
+                <div>
+                    <strong data-i18n="cleaning">Cleaning</strong>
+                    <p data-i18n="cleaningCopy">Home cleaning, sweeping, mopping, and regular upkeep.</p>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <span class="showcase-icon">EL</span>
+                <div>
+                    <strong data-i18n="electrical">Electrical</strong>
+                    <p data-i18n="electricalCopy">Wiring, switch repair, light fitting, and fan service.</p>
+                </div>
+            </div>
+            <div class="showcase-card">
+                <span class="showcase-icon">CK</span>
+                <div>
+                    <strong data-i18n="cooking">Cooking</strong>
+                    <p data-i18n="cookingCopy">Daily cooking, event support, and kitchen help.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block">
+        <div class="section-heading">
+            <h2 data-i18n="popularServices">Popular Services</h2>
+            <p data-i18n="popularServicesCopy">Choose a service category and get started quickly.</p>
+        </div>
+        <div class="service-grid">
+            <article class="service-card">
+                <span class="service-icon">CL</span>
+                <h3 data-i18n="cleaning">Cleaning</h3>
+                <p data-i18n="cleaningCopy">Home cleaning, sweeping, mopping, and regular upkeep.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-icon">EL</span>
+                <h3 data-i18n="electrical">Electrical</h3>
+                <p data-i18n="electricalCopy">Wiring, switch repair, light fitting, and fan service.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-icon">PL</span>
+                <h3 data-i18n="plumbing">Plumbing</h3>
+                <p data-i18n="plumbingCopy">Pipe fixing, tap repair, bathroom work, and leakage support.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-icon">CK</span>
+                <h3 data-i18n="cooking">Cooking</h3>
+                <p data-i18n="cookingCopy">Daily cooking, event support, and kitchen help.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-icon">HH</span>
+                <h3 data-i18n="houseHelp">House Help</h3>
+                <p data-i18n="houseHelpCopy">Maid services, elder care, babysitting, and household support.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-icon">RP</span>
+                <h3 data-i18n="repairs">Repairs</h3>
+                <p data-i18n="repairsCopy">General repair work for homes, tools, and appliances.</p>
+            </article>
+        </div>
+    </section>
+</section>
+{% endblock %}

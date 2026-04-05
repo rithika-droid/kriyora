@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set voice_key = "adminLoginVoice" %}
+{% block content %}
+<section class="form-card centered-card narrow-card">
+    <h1 data-i18n="adminLogin">Admin Login</h1>
+    <p class="section-copy" data-i18n="adminLoginHelp">Use the secure admin credentials to monitor platform activity.</p>
+    <form method="post" class="stack-form">
+        <label>
+            <span data-i18n="username">Username</span>
+            <input type="text" name="username" required>
+        </label>
+        <label>
+            <span data-i18n="password">Password</span>
+            <input type="password" name="password" required>
+        </label>
+        <button class="primary-btn" type="submit" data-i18n="login">Login</button>
+    </form>
+</section>
+{% endblock %}

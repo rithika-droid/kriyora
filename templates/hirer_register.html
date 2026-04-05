@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set voice_key = "hirerRegisterVoice" %}
+{% block content %}
+<section class="form-card">
+    <div class="section-heading">
+        <h1 data-i18n="hirerRegistration">Hirer Registration</h1>
+        <p class="section-copy" data-i18n="hirerRegisterHelp">Create your hirer profile to post local job requests.</p>
+    </div>
+    <form method="post" class="stack-form">
+        <input type="hidden" name="language" class="language-input">
+        <label>
+            <span data-i18n="fullName">Full Name</span>
+            <input type="text" name="name" required>
+        </label>
+        <label>
+            <span data-i18n="phone">Phone Number</span>
+            <input type="tel" name="phone" required>
+        </label>
+        <label>
+            <span data-i18n="location">Location</span>
+            <small class="field-help" data-i18n="locationHint">Enter the area or village so nearby workers can find you.</small>
+            <input type="text" name="location" required>
+        </label>
+        <button class="primary-btn" type="submit" data-i18n="continue">Continue</button>
+    </form>
+</section>
+{% endblock %}
